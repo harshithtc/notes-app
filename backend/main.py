@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware  # Add this import
 from pydantic import BaseModel
 import sqlite3
 import json
@@ -6,6 +7,15 @@ from typing import List, Optional
 from datetime import datetime
 
 app = FastAPI(title="Notes API", description="A simple notes API with SQLite")
+
+# Add CORS middleware - THIS IS THE KEY FIX FOR WEB SUPPORT
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods
+    allow_headers=["*"],  # Allows all headers
+)
 
 # Pydantic models
 class NoteCreate(BaseModel):

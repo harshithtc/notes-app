@@ -1,11 +1,26 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'dart:io' show Platform;
 import '../models/note.dart';
 
 class ApiService {
-  static const String baseUrl = 'http://10.0.2.2:8000'; // Android emulator
-  // Use 'http://localhost:8000' for iOS simulator
-  // Use your actual IP address for physical devices
+  // Dynamic baseUrl that works for both web and mobile
+  static String get baseUrl {
+    if (kIsWeb) {
+      // For web browsers (Chrome, Firefox, etc.)
+      return 'http://localhost:8000';
+    } else if (Platform.isAndroid) {
+      // For Android emulator
+      return 'http://10.0.2.2:8000';
+    } else if (Platform.isIOS) {
+      // For iOS simulator
+      return 'http://localhost:8000';
+    } else {
+      // Default fallback
+      return 'http://localhost:8000';
+    }
+  }
 
   static Future<List<Note>> fetchNotes() async {
     final response = await http.get(Uri.parse('$baseUrl/notes'));
