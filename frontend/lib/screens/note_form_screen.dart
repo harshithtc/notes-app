@@ -6,7 +6,7 @@ import '../providers/notes_provider.dart';
 class NoteFormScreen extends StatefulWidget {
   final Note? note;
 
-  const NoteFormScreen({Key? key, this.note}) : super(key: key);
+  const NoteFormScreen({super.key, this.note});
 
   @override
   State<NoteFormScreen> createState() => _NoteFormScreenState();

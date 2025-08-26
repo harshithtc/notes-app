@@ -4,7 +4,7 @@ import '../providers/notes_provider.dart';
 import 'note_form_screen.dart';
 
 class NotesListScreen extends StatelessWidget {
-  const NotesListScreen({Key? key}) : super(key: key);
+  const NotesListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
